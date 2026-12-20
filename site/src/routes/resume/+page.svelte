@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
 	import '@fontsource-variable/inter';
+	import '@fontsource/ibm-plex-mono/400.css';
 	import { resume as r } from '$lib/resume';
 </script>
 
@@ -26,7 +27,11 @@
 			<span>{r.contact.location}</span>
 			<a href="tel:{r.contact.phone.replace(/\D/g, '')}">{r.contact.phone}</a>
 			<a href="mailto:{r.contact.email}">{r.contact.email}</a>
-			<a href="https://www.{r.contact.linkedin}">{r.contact.linkedin}</a>
+		</p>
+		<p class="contact links">
+			{#each r.profiles as p (p.url)}
+				<a href={p.url} rel="noopener" target="_blank">{p.label}</a>
+			{/each}
 		</p>
 	</header>
 
@@ -48,6 +53,13 @@
 		<h2>Certification</h2>
 		{#each r.certifications as c (c.name)}
 			<p class="row"><span><strong>{c.name}</strong> | {c.issuer}</span><span>{c.year}</span></p>
+		{/each}
+	</section>
+
+	<section>
+		<h2>Education</h2>
+		{#each r.education as e (e.credential)}
+			<p><strong>{e.credential}</strong> | {e.school}, {e.location}</p>
 		{/each}
 	</section>
 
@@ -85,13 +97,6 @@
 			{/each}
 		</ul>
 	</section>
-
-	<section>
-		<h2>Education</h2>
-		{#each r.education as e (e.credential)}
-			<p><strong>{e.credential}</strong> | {e.school}, {e.location}</p>
-		{/each}
-	</section>
 </article>
 
 <style>
@@ -120,41 +125,42 @@
 		filter: brightness(1.1);
 	}
 
-	/* The sheet is always black on white, like paper, in both themes. */
+	/* The sheet is always ink on paper, in both themes. */
 	.sheet {
-		--ink: #16161a;
-		--soft: #4a4a52;
-		--rule: #d9d6cf;
-		--red: #c8321c;
+		--ink: #14161a;
+		--soft: #55534d;
+		--rule: #cfc9ba;
+		--red: #8c2f2a;
 		width: min(8.5in, calc(100% - 2 * var(--gutter)));
 		margin: 0 auto;
-		padding: clamp(1.25rem, 5vw, 0.55in) clamp(1.25rem, 5vw, 0.6in);
-		background: #fff;
+		padding: clamp(1.25rem, 5vw, 0.5in) clamp(1.25rem, 5vw, 0.6in);
+		background: #fffefa;
 		color: var(--ink);
-		font-family: "Inter Variable", system-ui, sans-serif;
-		font-size: 9.4pt;
-		line-height: 1.35;
-		border-radius: 3px;
+		font-family: 'Inter Variable', system-ui, sans-serif;
+		font-size: 9.1pt;
+		line-height: 1.31;
+		border-radius: 2px;
 		box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 12px 40px rgb(0 0 0 / 0.25);
 	}
 	.top {
 		border-bottom: 2px solid var(--ink);
-		padding-bottom: 0.7em;
+		padding-bottom: 0.65em;
 		margin-bottom: 0.2em;
 	}
 	h1 {
-		font-family: var(--font);
 		font-size: 22pt;
-		font-weight: 800;
-		letter-spacing: -0.02em;
-		text-transform: uppercase;
+		font-weight: 600;
+		letter-spacing: -0.015em;
 		line-height: 1;
 	}
 	.title {
-		margin: 0.35em 0 0.45em;
-		font-size: 11pt;
-		font-weight: 600;
+		margin: 0.3em 0 0.5em;
+		font-size: 10.5pt;
+		font-style: italic;
 		color: var(--red);
+	}
+	.links {
+		margin-top: 0.25em;
 	}
 	.contact {
 		display: flex;
@@ -173,16 +179,18 @@
 		text-decoration: none;
 	}
 	section {
-		margin-top: 0.75em;
+		margin-top: 0.62em;
 	}
 	h2 {
-		font-size: 9pt;
-		font-weight: 700;
-		letter-spacing: 0.06em;
+		font-family: 'IBM Plex Mono', monospace;
+		font-size: 7.6pt;
+		font-weight: 400;
+		letter-spacing: 0.14em;
 		text-transform: uppercase;
+		color: var(--red);
 		border-bottom: 1px solid var(--rule);
-		padding-bottom: 0.2em;
-		margin-bottom: 0.45em;
+		padding-bottom: 0.3em;
+		margin-bottom: 0.5em;
 	}
 	p {
 		margin: 0;
@@ -214,17 +222,20 @@
 		margin-top: 0.6em;
 	}
 	h3 {
-		font-size: 10pt;
-		font-weight: 700;
-		letter-spacing: 0;
-		line-height: 1.3;
+		font-size: 10.5pt;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.25;
 	}
 	.org {
 		font-weight: 600;
 		color: var(--ink);
 	}
 	.dates {
-		font-weight: 500;
+		font-family: 'IBM Plex Mono', monospace;
+		font-size: 7.8pt;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
 		white-space: nowrap;
 		color: var(--soft);
 	}
@@ -242,7 +253,7 @@
 
 	@page {
 		size: letter;
-		margin: 0.4in 0.5in;
+		margin: 0.35in 0.5in;
 	}
 	@media print {
 		.sheet {
@@ -254,10 +265,15 @@
 		.row {
 			flex-direction: row;
 		}
-		.job,
 		h2 {
-			break-inside: avoid;
 			break-after: avoid;
+		}
+		h3,
+		.where {
+			break-after: avoid;
+		}
+		li {
+			break-inside: avoid;
 		}
 	}
 </style>

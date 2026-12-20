@@ -1,28 +1,29 @@
 :root {
-	--bg: #0c0c0d;
-	--surface: #151517;
-	--line: #2a2a2e;
-	--text: #edebe5;
-	--muted: #9c9a94;
-	--accent: #ff5a43;
-	--accent-ink: #0c0c0d;
-	--font: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-	--mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
-	--max: 72rem;
-	--gutter: clamp(1rem, 4vw, 2.5rem);
-	color-scheme: dark;
+	--paper: #f4f1e9;
+	--surface: #efebe1;
+	--ink: #14161a;
+	--soft: #5d5b55;
+	--rule: #cfc9ba;
+	--accent: #8c2f2a;
+	--accent-ink: #fffdf8;
+	--font: 'Newsreader', Georgia, 'Times New Roman', serif;
+	--mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', monospace;
+	--max: 70rem;
+	--gutter: clamp(1.25rem, 5vw, 2.75rem);
+	color-scheme: light;
 }
 
-@media (prefers-color-scheme: light) {
+/* The archive at night: same document, lower light. */
+@media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #f3f1ec;
-		--surface: #fbfaf7;
-		--line: #dcd8cf;
-		--text: #151515;
-		--muted: #5f5d58;
-		--accent: #d63a22;
-		--accent-ink: #fff;
-		color-scheme: light;
+		--paper: #12120f;
+		--surface: #191916;
+		--ink: #ece7db;
+		--soft: #9c968a;
+		--rule: #33322c;
+		--accent: #d4674f;
+		--accent-ink: #12120f;
+		color-scheme: dark;
 	}
 }
 
@@ -39,20 +40,22 @@ html {
 
 body {
 	margin: 0;
-	background: var(--bg);
-	color: var(--text);
+	background: var(--paper);
+	color: var(--ink);
 	font-family: var(--font);
 	font-size: 1.0625rem;
-	line-height: 1.6;
+	line-height: 1.55;
+	font-synthesis-weight: none;
 	-webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
-	line-height: 1.05;
-	letter-spacing: -0.02em;
 	margin: 0;
+	font-weight: 400;
+	letter-spacing: -0.015em;
+	line-height: 1.05;
 	text-wrap: balance;
 }
 
@@ -78,7 +81,6 @@ img {
 :focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
-	border-radius: 2px;
 }
 
 .wrap {
@@ -88,18 +90,19 @@ img {
 	padding-inline: var(--gutter);
 }
 
+/* Typed annotations in the margins of a set document. */
 .mono {
 	font-family: var(--mono);
-	font-size: 0.8125rem;
-	letter-spacing: 0.02em;
+	font-size: 0.6875rem;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
 }
 
-.label {
-	font-family: var(--mono);
-	font-size: 0.75rem;
-	text-transform: uppercase;
-	letter-spacing: 0.12em;
-	color: var(--muted);
+.rule {
+	height: 1px;
+	background: var(--rule);
+	border: 0;
+	margin: 0;
 }
 
 .sr-only {
@@ -107,7 +110,7 @@ img {
 	width: 1px;
 	height: 1px;
 	overflow: hidden;
-	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
 	white-space: nowrap;
 }
 

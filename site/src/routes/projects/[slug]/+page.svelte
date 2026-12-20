@@ -7,7 +7,10 @@
 	let { data } = $props();
 	const p = $derived(data.project);
 	const pics = $derived(p.images.map(projectImage).filter((x): x is Picture => !!x));
-	const pic = $derived(pics[0]);
+	const ref = $derived(`PRJ-${String(data.index + 1).padStart(3, '0')}`);
+	const period = $derived(
+		new Date(p.date).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', timeZone: 'UTC' })
+	);
 
 	const jsonLd = $derived({
 		'@context': 'https://schema.org',
@@ -21,61 +24,70 @@
 	});
 </script>
 
-<Seo title={p.title} description={p.summary} type="article" image={pic?.img.src} {jsonLd} />
+<Seo title={p.title} description={p.summary} type="article" image={pics[0]?.img.src} {jsonLd} />
 
 <article class="wrap">
 	<nav aria-label="Breadcrumb" class="mono crumbs">
-		<a href="/">home</a> / <a href="/projects">projects</a> / <span aria-current="page">{p.slug}</span>
+		<a href="/">Profile</a> / <a href="/projects">Projects</a> / <span aria-current="page">{ref}</span>
 	</nav>
 
 	<header>
-		<p class="label">
-			<time datetime={p.date}>{new Date(p.date).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', timeZone: 'UTC' })}</time>
-			{#if p.status}<span class="status">{p.status}</span>{/if}
-		</p>
+		<p class="mono file-no">{ref} / Project</p>
 		<h1>{p.title}</h1>
 		<p class="summary">{p.summary}</p>
-		<ul class="tags" aria-label="Technologies">
-			{#each p.tags as tag (tag)}<li class="mono">{tag}</li>{/each}
-		</ul>
-		{#if p.links.length}
-			<p class="actions">
-				{#each p.links as l (l.url)}
-					<a href={l.url} rel="noopener" target="_blank" class="mono">{l.label} ↗</a>
-				{/each}
-			</p>
-		{/if}
 	</header>
 
-	{#if pics.length}
-		<div class="gallery" class:single={pics.length === 1}>
-			{#each pics as img, i (img.img.src)}
-				<figure class:tall={img.img.h / img.img.w > 1.6}>
-					<enhanced:img
-						src={img}
-						alt="{p.title}, image {i + 1} of {pics.length}"
-						sizes={pics.length === 1 ? '(min-width: 72rem) 67rem, 100vw' : '(min-width: 48rem) 33rem, 100vw'}
-						fetchpriority={i === 0 ? 'high' : undefined}
-						loading={i === 0 ? 'eager' : 'lazy'}
-					/>
-				</figure>
-			{/each}
-		</div>
-	{/if}
+	<hr class="rule heavy" />
 
-	<div class="prose">
-		{@html p.html}
+	<div class="layout">
+		<div class="prose">
+			{@html p.html}
+			<a class="back mono" href="/projects">← All projects</a>
+		</div>
+
+		<aside aria-label="File details">
+			<dl>
+				<div><dt class="mono">Status</dt><dd class:open={!!p.status}>{p.status ?? 'Complete'}</dd></div>
+				<div><dt class="mono">Period</dt><dd><time datetime={p.date}>{period}</time></dd></div>
+				<div><dt class="mono">Stack</dt><dd>{p.tags.join(', ')}</dd></div>
+			</dl>
+			{#if p.links.length}
+				<ul class="links">
+					{#each p.links as l (l.url)}
+						<li><a class="mono" href={l.url} rel="noopener" target="_blank">{l.label} ↗</a></li>
+					{/each}
+				</ul>
+			{/if}
+		</aside>
 	</div>
 
-	<a class="back mono" href="/projects">← All projects</a>
+	{#if pics.length}
+		<section class="exhibits" aria-label="Exhibits">
+			<hr class="rule" />
+			<p class="mono ex-head">Exhibits</p>
+			<div class="gallery" class:single={pics.length === 1}>
+				{#each pics as img, i (img.img.src)}
+					<figure class:tall={img.img.h / img.img.w > 1.6}>
+						<enhanced:img
+							src={img}
+							alt="{p.title}, exhibit {i + 1} of {pics.length}"
+							sizes={pics.length === 1 ? '(min-width: 72rem) 64rem, 100vw' : '(min-width: 48rem) 31rem, 100vw'}
+							loading={i === 0 ? 'eager' : 'lazy'}
+						/>
+						<figcaption class="mono">Ex. {String.fromCharCode(65 + i)} · {p.title}</figcaption>
+					</figure>
+				{/each}
+			</div>
+		</section>
+	{/if}
 </article>
 
 <style>
 	article {
-		padding-top: 2rem;
+		padding-block: 1.5rem 0;
 	}
 	.crumbs {
-		color: var(--muted);
+		color: var(--soft);
 	}
 	.crumbs a {
 		text-decoration: none;
@@ -84,112 +96,56 @@
 		color: var(--accent);
 	}
 	header {
-		max-width: 48rem;
-		padding-block: clamp(2rem, 6vw, 4rem) 2rem;
+		max-width: 46rem;
+		padding-block: clamp(2rem, 6vw, 3.25rem) 1.75rem;
+	}
+	.file-no {
+		color: var(--accent);
+		margin: 0;
 	}
 	h1 {
-		font-size: clamp(2.5rem, 8vw, 5rem);
-		font-weight: 800;
-		letter-spacing: -0.04em;
-		margin: 0.75rem 0 1rem;
+		font-size: clamp(2.6rem, 7.5vw, 4.75rem);
+		font-weight: 300;
+		margin: 0.5rem 0 0;
 	}
 	.summary {
-		font-size: 1.25rem;
-		color: var(--muted);
-		margin: 0 0 1.25rem;
+		font-size: 1.3rem;
+		font-style: italic;
+		color: var(--soft);
+		margin: 1.1rem 0 0;
 	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		list-style: none;
-		margin: 0;
-		padding: 0;
+	.heavy {
+		height: 2px;
+		background: var(--ink);
 	}
-	.tags li {
-		font-size: 0.75rem;
-		border: 1px solid var(--line);
-		border-radius: 2px;
-		padding: 0.15rem 0.5rem;
-		color: var(--muted);
-	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.6rem;
-		margin: 1.5rem 0 0;
-	}
-	.actions a {
-		text-decoration: none;
-		padding: 0.55rem 0.95rem;
-		background: var(--accent);
-		color: var(--accent-ink);
-		border-radius: 3px;
-	}
-	.status {
-		margin-left: 0.5rem;
-		color: var(--text);
-		border: 1px solid var(--accent);
-		border-radius: 2px;
-		padding: 0.05rem 0.45rem;
-	}
-	.gallery {
+	.layout {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-		gap: 1rem;
-		margin-bottom: 3rem;
-	}
-	.gallery.single {
-		grid-template-columns: 1fr;
-	}
-	figure {
-		margin: 0;
-		border: 1px solid var(--line);
-		border-radius: 4px;
-		overflow: hidden;
-		background: var(--surface);
-	}
-	figure :global(picture) {
-		display: contents;
-	}
-	figure :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	/* Phone screenshots: show whole, centred, not cropped. */
-	figure.tall {
-		display: grid;
-		place-items: center;
-		padding: 1.5rem;
-		background-image: radial-gradient(var(--line) 1px, transparent 1px);
-		background-size: 14px 14px;
-	}
-	figure.tall :global(img) {
-		width: auto;
-		max-height: 34rem;
-		object-fit: contain;
-		border-radius: 12px;
-		border: 1px solid var(--line);
+		grid-template-columns: minmax(0, 1fr) 15rem;
+		gap: clamp(2rem, 5vw, 3.5rem);
+		padding-top: 2.25rem;
 	}
 	.prose {
-		max-width: 44rem;
+		max-width: 42rem;
 	}
 	.prose :global(h2) {
 		font-size: 1.6rem;
-		margin: 2.5rem 0 0.75rem;
+		margin: 2.25rem 0 0.6rem;
+	}
+	.prose :global(h2:first-child) {
+		margin-top: 0;
 	}
 	.prose :global(h2)::before {
-		content: '# ';
-		font-family: var(--mono);
+		content: '§ ';
 		color: var(--accent);
-		font-size: 0.8em;
+	}
+	.prose :global(p) {
+		margin: 0 0 1rem;
 	}
 	.prose :global(ul) {
 		padding-left: 1.2rem;
 	}
 	.prose :global(li) {
-		margin: 0.35rem 0;
+		margin: 0.3rem 0;
 	}
 	.prose :global(li::marker) {
 		color: var(--accent);
@@ -199,31 +155,114 @@
 	}
 	.prose :global(code) {
 		font-family: var(--mono);
-		font-size: 0.9em;
+		font-size: 0.85em;
 		background: var(--surface);
-		border: 1px solid var(--line);
+		border: 1px solid var(--rule);
 		padding: 0.05rem 0.3rem;
-		border-radius: 2px;
 	}
 	.prose :global(pre) {
 		background: var(--surface);
-		border: 1px solid var(--line);
+		border: 1px solid var(--rule);
 		padding: 1rem;
 		overflow-x: auto;
-		border-radius: 4px;
 	}
 	.prose :global(pre code) {
 		border: 0;
 		padding: 0;
 	}
-	.prose :global(img) {
-		border-radius: 4px;
-		border: 1px solid var(--line);
+
+	aside {
+		border-left: 1px solid var(--rule);
+		padding-left: 1.5rem;
+		align-self: start;
+		position: sticky;
+		top: 1.5rem;
+	}
+	dl {
+		margin: 0;
+	}
+	dl div {
+		padding-bottom: 0.9rem;
+	}
+	dt {
+		color: var(--soft);
+	}
+	dd {
+		margin: 0.15rem 0 0;
+		font-size: 0.95rem;
+	}
+	dd.open {
+		color: var(--accent);
+	}
+	.links {
+		list-style: none;
+		margin: 0.25rem 0 0;
+		padding: 0.9rem 0 0;
+		border-top: 1px solid var(--rule);
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+	.links a {
+		text-decoration: none;
+		color: var(--accent);
+	}
+	.links a:hover {
+		text-decoration: underline;
+	}
+
+	.exhibits {
+		padding-top: 2.5rem;
+	}
+	.ex-head {
+		color: var(--soft);
+		margin: 1.25rem 0;
+	}
+	.gallery {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: 1.5rem;
+	}
+	.gallery.single {
+		grid-template-columns: 1fr;
+		max-width: 52rem;
+	}
+	figure {
+		margin: 0;
+	}
+	figure :global(img) {
+		width: 100%;
+		border: 1px solid var(--rule);
+		background: var(--surface);
+	}
+	/* Phone screenshots stay whole rather than being cropped to a band. */
+	figure.tall :global(img) {
+		width: auto;
+		max-height: 32rem;
+		margin-inline: auto;
+	}
+	figcaption {
+		color: var(--soft);
+		margin-top: 0.6rem;
+	}
+
+	@media (max-width: 56rem) {
+		.layout {
+			grid-template-columns: 1fr;
+		}
+		aside {
+			position: static;
+			border-left: 0;
+			border-top: 1px solid var(--rule);
+			padding-left: 0;
+			padding-top: 1.25rem;
+			order: -1;
+		}
 	}
 	.back {
 		display: inline-block;
-		margin-top: 3rem;
-		color: var(--muted);
+		margin-top: 2.5rem;
+		color: var(--soft);
 		text-decoration: none;
 	}
 	.back:hover {

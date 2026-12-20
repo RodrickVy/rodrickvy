@@ -1,113 +1,99 @@
 <script lang="ts">
-	import '@fontsource-variable/bricolage-grotesque';
-	import '@fontsource/jetbrains-mono/400.css';
+	import '@fontsource/newsreader/300.css';
+	import '@fontsource/newsreader/400.css';
+	import '@fontsource/newsreader/600.css';
+	import '@fontsource/newsreader/400-italic.css';
+	import '@fontsource/ibm-plex-mono/400.css';
 	import '../app.css';
-	import { page } from '$app/state';
 	import { site } from '$lib/site';
 
 	let { children } = $props();
 
-	const socials = [
-		{ label: 'YouTube', href: site.socials.youtube }
+	// No bar at the top: everything you need to get around lives down here.
+	const foot = [
+		{ label: 'Profile', href: '/' },
+		{ label: 'Projects', href: '/projects' },
+		{ label: 'Résumé', href: '/resume' },
+		{ label: 'LinkedIn', href: site.links.linkedin, external: true },
+		{ label: 'GitHub', href: site.links.github, external: true },
+		{ label: 'Medium', href: site.links.medium, external: true },
+		{ label: 'YouTube', href: site.socials.youtube, external: true }
 	];
 </script>
 
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="wrap bar no-print">
-	<a class="mark" href="/" aria-label="{site.name}, home">
-		<span aria-hidden="true">{site.shortName}</span><span class="cursor" aria-hidden="true"></span>
-	</a>
-	<nav aria-label="Primary">
-		<a href="/projects" aria-current={page.url.pathname.startsWith('/projects') ? 'page' : undefined}>Projects</a>
-		<a href={site.links.medium} rel="me noopener" target="_blank">Blog</a>
-		<a href={site.links.resume}>Resume</a>
-	</nav>
-</header>
 
 <main id="main">
 	{@render children()}
 </main>
 
 <footer class="wrap foot no-print">
-	<p class="mono">© {new Date().getFullYear()} {site.name}</p>
-	<ul aria-label="Social media">
-		{#each socials as s (s.label)}
-			<li><a class="mono" href={s.href} rel="me noopener" target="_blank">{s.label}</a></li>
-		{/each}
-	</ul>
+	<hr class="rule" />
+	<div class="cols">
+		<div class="who">
+			<p class="mono">© {new Date().getFullYear()} {site.name} · {site.location}</p>
+			<span class="mono stamp">Open to work</span>
+		</div>
+		<ul aria-label="Site and profiles">
+			{#each foot as l (l.label)}
+				<li>
+					<a
+						class="mono"
+						href={l.href}
+						rel={l.external ? 'me noopener' : undefined}
+						target={l.external ? '_blank' : undefined}
+					>
+						{l.label}{#if l.external}<span aria-hidden="true"> ↗</span>{/if}
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</div>
 </footer>
 
 <style>
-	.bar {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding-block: 1.25rem;
-	}
-	.mark {
-		font-weight: 800;
-		font-size: 1.25rem;
-		letter-spacing: -0.03em;
-		text-decoration: none;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.2rem;
-	}
-	.cursor {
-		width: 0.55em;
-		height: 0.9em;
-		background: var(--accent);
-		animation: blink 1.1s steps(1) infinite;
-	}
-	@keyframes blink {
-		50% {
-			opacity: 0;
-		}
-	}
-	nav {
-		display: flex;
-		gap: clamp(0.9rem, 3vw, 2rem);
-	}
-	nav a {
-		font-family: var(--mono);
-		font-size: 0.8125rem;
-		text-transform: lowercase;
-		text-decoration: none;
-		color: var(--muted);
-		transition: color 0.15s;
-	}
-	nav a:hover,
-	nav a[aria-current='page'] {
-		color: var(--text);
-	}
 	.foot {
+		margin-top: 5rem;
+	}
+	.cols {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
-		align-items: center;
-		gap: 1rem;
-		padding-block: 2.5rem;
-		margin-top: 6rem;
-		border-top: 1px solid var(--line);
+		align-items: flex-start;
+		gap: 1.5rem 2rem;
+		padding-block: 1.75rem 2.5rem;
 	}
-	.foot p {
-		margin: 0;
-		color: var(--muted);
-	}
-	.foot ul {
+	.who {
 		display: flex;
-		gap: 1.5rem;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.9rem;
+	}
+	.who p {
+		margin: 0;
+		color: var(--soft);
+	}
+	/* A rubber stamp at the foot of the last page. */
+	.stamp {
+		border: 1px solid var(--accent);
+		color: var(--accent);
+		padding: 0.15rem 0.5rem;
+		transform: rotate(-1.2deg);
+	}
+	.cols ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-	.foot a {
+	.cols a {
+		color: var(--soft);
 		text-decoration: none;
-		color: var(--muted);
+		transition: color 0.15s;
 	}
-	.foot a:hover {
+	.cols a:hover {
 		color: var(--accent);
 	}
 </style>

@@ -5,10 +5,11 @@ export const site = {
 	shortName: 'RVY',
 	tagline: 'Curious about security. Serious about the craft.',
 	description:
-		'Hardware technician intern and CompTIA Security+ holder with a background in software development. I learn by building homelabs, networks, and apps, and I am working toward a career in cybersecurity.',
+		'CompTIA Security+ holder and Computer Systems Technology student in Vancouver, BC. I came to security from software development and I learn by building: homelabs, networks, and apps people actually use. Working toward security operations and governance, risk, and compliance.',
 	location: 'Vancouver, BC',
 	jobTitle: 'Hardware Technician Intern',
 	seeking: 'IT support · Networking · SysAdmin · Entry-level security',
+	interests: 'Writing · Mountain biking · Baking',
 	skills: ['Security+', 'Windows Server', 'Active Directory', 'OPNsense', 'Networking', 'Linux', 'Proxmox'],
 	links: {
 		linkedin: 'https://www.linkedin.com/in/rodvy/',

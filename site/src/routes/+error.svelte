@@ -2,29 +2,39 @@
 	import { page } from '$app/state';
 </script>
 
-<svelte:head><title>{page.status} · Rodrick Vyizigiro</title><meta name="robots" content="noindex" /></svelte:head>
+<svelte:head>
+	<title>{page.status} · Rodrick Vyizigiro</title>
+	<meta name="robots" content="noindex" />
+</svelte:head>
 
 <section class="wrap">
-	<p class="label">// error {page.status}</p>
-	<h1>Access denied<span>.</span></h1>
-	<p>Just kidding. This page doesn't exist. <a href="/">Head back home →</a></p>
+	<p class="mono file-no">Error {page.status}</p>
+	<h1>No such <em>page</em>.</h1>
+	<p>This page is not in the register. <a href="/projects">Browse the projects</a> or <a href="/">return to the profile</a>.</p>
 </section>
 
 <style>
 	section {
-		padding-block: clamp(4rem, 15vw, 9rem);
+		padding-block: clamp(3.5rem, 12vw, 7rem);
+	}
+	.file-no {
+		color: var(--accent);
+		margin: 0;
 	}
 	h1 {
-		font-size: clamp(2.75rem, 10vw, 6rem);
-		font-weight: 800;
-		letter-spacing: -0.04em;
-		margin: 1rem 0;
+		font-size: clamp(2.8rem, 9vw, 5.5rem);
+		font-weight: 300;
+		margin: 0.5rem 0 1.25rem;
 	}
-	span,
-	a {
+	h1 em {
+		font-style: italic;
 		color: var(--accent);
 	}
 	p:last-child {
-		color: var(--muted);
+		color: var(--soft);
+		max-width: 46ch;
+	}
+	a {
+		color: var(--accent);
 	}
 </style>

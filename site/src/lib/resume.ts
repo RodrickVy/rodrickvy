@@ -1,47 +1,55 @@
 // Resume content. Edit here, then run `npm run resume:pdf` to refresh the PDF.
 export const resume = {
 	name: 'Rodrick Vyizigiro',
-	title: 'IT Support / Help Desk Technician',
+	title: 'IT Support & Security | CompTIA Security+',
 	contact: {
 		location: 'Vancouver, BC, Canada',
 		phone: '(343) 401-9289',
-		email: 'rodrielnt@gmail.com',
-		linkedin: 'linkedin.com/in/rodvy'
+		email: 'rodrielnt@gmail.com'
 	},
+	// Printed on a second header line, so each one has to read as a URL on paper.
+	profiles: [
+		{ label: 'rodrickvy.firebaseapp.com', url: 'https://rodrickvy.firebaseapp.com' },
+		{ label: 'linkedin.com/in/rodvy', url: 'https://www.linkedin.com/in/rodvy' },
+		{ label: 'github.com/RodrickVy', url: 'https://github.com/RodrickVy' },
+		{ label: 'medium.com/@rodrielnt', url: 'https://medium.com/@rodrielnt' },
+		{ label: 'youtube.com/@rodvy', url: 'https://www.youtube.com/@rodvy' }
+	],
 	pdf: '/Rodrick-Vyizigiro-Resume.pdf',
 	summary:
-		'IT support-focused Computer Systems Technology student with hands-on experience diagnosing, refurbishing, configuring, and quality-checking computer hardware. CompTIA Security+ certified, with experience supporting and onboarding volunteers, explaining technical processes clearly, and following structured troubleshooting workflows. Strong foundation in Windows systems, networking, hardware, cybersecurity, and customer-focused technical support.',
+		'CompTIA Security+ certified Computer Systems Technology student with hands-on experience in hardware repair, system configuration, and user support. Recently ran a cyber security gap analysis against the CCCS Baseline Controls mapped to NIST CSF 2.0. Interested in IT support, security operations, and governance, risk and compliance.',
 	skills: [
 		{
+			label: 'Security & Risk',
+			items: 'CompTIA Security+, CCCS Baseline Cyber Security Controls, NIST CSF 2.0, control gap analysis, evidence gathering, risk documentation, access control, authentication'
+		},
+		{
 			label: 'Support',
-			items: 'Hardware troubleshooting, desktop/laptop repair, system setup, user support, technical documentation, volunteer onboarding, step-by-step technical instruction'
+			items: 'Hardware troubleshooting, desktop/laptop repair, system setup, imaging, user support, volunteer onboarding'
 		},
 		{
 			label: 'Systems & Networking',
-			items: 'Windows, Windows Server fundamentals, TCP/IP, DNS, DHCP, VLAN fundamentals, Active Directory fundamentals, basic PowerShell'
-		},
-		{
-			label: 'Security',
-			items: 'CompTIA Security+, access control, authentication, security fundamentals, troubleshooting methodology'
+			items: 'Windows, Windows Server fundamentals, Active Directory fundamentals, TCP/IP, DNS, DHCP, VLAN fundamentals, basic PowerShell, Linux basics'
 		},
 		{
 			label: 'Other',
-			items: 'C#, JavaScript, problem-solving, teamwork, time management, clear technical communication'
+			items: 'C#, JavaScript, Excel, technical writing, stakeholder interviews, teamwork'
 		}
 	],
 	certifications: [{ name: 'CompTIA Security+', issuer: 'CompTIA', year: '2026' }],
 	experience: [
 		{
 			role: 'Hardware Technician Intern',
-			org: 'Reusetech BC',
+			org: 'ReuseTech BC',
 			location: 'Burnaby, BC',
-			dates: 'Jan 2026 - Present',
+			dates: 'Jan 2026 - Dec 2026',
 			points: [
-				'Diagnose, repair, test, refurbish, and quality-check laptops, desktops, monitors, and other computer equipment using structured technical workflows.',
-				'Support volunteers with day-to-day technical questions and provide hands-on guidance when troubleshooting or completing refurbishment tasks.',
-				'Onboard and train volunteers on refurbishment processes, work procedures, quality standards, and safe handling of equipment.',
-				'Prepare systems for reuse by verifying hardware functionality, identifying faults, and completing required configuration and testing.',
-				'Maintain organized work areas and support inventory and equipment-handling processes in a high-volume technical environment.'
+				'Diagnosed, repaired, tested, and quality-checked laptops, desktops, monitors, and peripherals using structured refurbishment workflows.',
+				'Conducted a cyber security gap analysis of the organization against the CCCS Baseline Cyber Security Controls, with each control mapped to NIST CSF 2.0.',
+				'Built the workbook used to run it: 49 controls across 13 families, interview questions by role, required evidence per control, and a dashboard scoring compliance by family.',
+				'Ran walkthrough interviews covering employee onboarding, volunteer access, and device intake, recording findings as observed state rather than assumption.',
+				'Reported 55% of controls met, 33% partial, and 12% not met, with a written gap and residual risk note for every control not fully met.',
+				'Supported and trained volunteers on refurbishment procedures, quality standards, and safe equipment handling, and answered day-to-day technical questions on the floor.'
 			]
 		}
 	],
@@ -69,17 +77,21 @@ export const resume = {
 	],
 	projects: [
 		{
-			name: 'Home IT / Cybersecurity Lab',
-			text: 'Built a hands-on lab using Proxmox, OPNsense, Cisco managed switches, and Windows Server to practice virtualization, VLAN segmentation, Active Directory, Group Policy, networking, and RADIUS/802.1X concepts.'
+			name: 'Healthcare Security Lab',
+			text: 'Clinic network on Proxmox, OPNsense, and Windows Server, aligned to HIPAA and B.C. PIPA: VLAN segmentation, Active Directory, Group Policy, RADIUS/802.1X.'
 		},
 		{
-			name: 'StormHacks (SFU), Hackathon Team Project',
-			text: 'Developed a C#-based interactive system using a microcontroller, applying debugging, teamwork, and rapid technical problem-solving.'
+			name: 'Plantagochi, StormHacks (SFU)',
+			text: 'Hackathon team project: an ESP32 module in C++ reporting plant health to a Node.js server and dashboard.'
+		},
+		{
+			name: 'Celebrated',
+			text: 'Published iOS app in Flutter and Firebase: authentication, shared-list access rules, expiring invites, Cloud Functions reminders.'
 		}
 	],
 	education: [
 		{
-			credential: 'Diploma in Computer Systems Technology',
+			credential: 'Diploma in Computer Systems Technology (in progress)',
 			school: 'British Columbia Institute of Technology (BCIT)',
 			location: 'Burnaby, BC'
 		}
