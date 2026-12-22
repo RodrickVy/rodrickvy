@@ -1,6 +1,6 @@
 // Single place to edit your name, copy, and links.
 export const site = {
-	url: 'https://rodrickvy.vercel.app',
+	url: 'https://rodrick-vy.web.app',
 	name: 'Rodrick Vyizigiro',
 	shortName: 'RVY',
 	tagline: 'Curious about security. Serious about the craft.',

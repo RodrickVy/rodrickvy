@@ -3,8 +3,8 @@
 Source for my personal site: projects, writing, and a résumé that prints to a
 single page.
 
-**Live:** [rodrickvy.vercel.app](https://rodrickvy.vercel.app) ·
-mirrored at [rodrick-vy.web.app](https://rodrick-vy.web.app)
+**Live:** [rodrick-vy.web.app](https://rodrick-vy.web.app) ·
+mirrored at [rodrickvy.vercel.app](https://rodrickvy.vercel.app)
 
 ## About me
 

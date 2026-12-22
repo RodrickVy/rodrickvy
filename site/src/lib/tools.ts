@@ -3,7 +3,7 @@ export const tools = [
 	'Active Directory',
 	'Windows Server',
 	'Group Policy',
-	'Microsoft Deployment Toolkit',
+	'Windows Deployment Services',
 	'Cisco Packet Tracer',
 	'VLANs',
 	'TCP/IP',

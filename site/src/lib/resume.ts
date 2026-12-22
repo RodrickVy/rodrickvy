@@ -9,7 +9,7 @@ export const resume = {
 	},
 	// Printed on a second header line, so each one has to read as a URL on paper.
 	profiles: [
-		{ label: 'rodrickvy.vercel.app', url: 'https://rodrickvy.vercel.app' },
+		{ label: 'rodrick-vy.web.app', url: 'https://rodrick-vy.web.app' },
 		{ label: 'linkedin.com/in/rodvy', url: 'https://www.linkedin.com/in/rodvy' },
 		{ label: 'github.com/RodrickVy', url: 'https://github.com/RodrickVy' },
 		{ label: 'medium.com/@rodrielnt', url: 'https://medium.com/@rodrielnt' },
@@ -29,7 +29,7 @@ export const resume = {
 		},
 		{
 			label: 'Systems & Networking',
-			items: 'Windows, Windows Server, MDT, Active Directory, TCP/IP, DNS, DHCP, VLAN fundamentals, basic PowerShell, Linux basics'
+			items: 'Windows, Windows Server, WDS, Active Directory, TCP/IP, DNS, DHCP, VLAN fundamentals, basic PowerShell, Linux basics'
 		},
 		{
 			label: 'Other',
@@ -45,7 +45,7 @@ export const resume = {
 			dates: 'Jan 2026 - Dec 2026',
 			points: [
 				'Diagnosed, repaired, tested, and quality-checked laptops, desktops, monitors, and peripherals using structured refurbishment workflows.',
-				'Imaged and deployed Windows machines with Windows Server and the Microsoft Deployment Toolkit (MDT), verifying each build against the quality standard.',
+				'Imaged and deployed Windows machines with Windows Server and Windows Deployment Services (WDS), verifying each build against the quality standard.',
 				'Conducted a cyber security gap analysis of the organization against the CCCS Baseline Cyber Security Controls, with each control mapped to NIST CSF 2.0.',
 				'Built the workbook used to run it: 49 controls across 13 families, interview questions by role, required evidence per control, and a dashboard scoring compliance by family.',
 				'Ran walkthrough interviews covering employee onboarding, volunteer access, and device intake, recording findings as observed state rather than assumption.',
