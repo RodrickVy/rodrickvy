@@ -43,25 +43,24 @@ const cut = await sharp(buf, { raw: { width: W, height: H, channels: 4 } })
 	.png()
 	.toBuffer();
 
-// Trim the transparent margin, then frame the head: at tab size the hoodie is
-// noise, so crop above it and keep the face centred.
+// Trim the transparent margin, then scale the whole portrait down so it sits
+// inside the circle with room to spare. Nothing gets clipped.
 const subject = await sharp(cut).trim({ threshold: 1 }).toBuffer();
 const sm = await sharp(subject).metadata();
-const crop = Math.min(sm.width, sm.height);
-const face = await sharp(subject)
-	.extract({ left: 0, top: 0, width: crop, height: crop })
-	.png()
-	.toBuffer();
-const side = Math.round(crop * 1.08);
-const head = await sharp({
-	create: { width: side, height: side, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } }
+
+const S = 512;
+// The hoodie is widest at the bottom, so its lower corners decide the fit:
+// at this height they land about 10px inside the circle.
+const FIT = 0.78; // portrait height as a share of the icon
+const h = Math.round(S * FIT);
+const w = Math.round((h * sm.width) / sm.height);
+const scaled = await sharp({
+	create: { width: S, height: S, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } }
 })
-	.composite([{ input: face, gravity: 'center' }])
+	.composite([{ input: await sharp(subject).resize(w, h).png().toBuffer(), gravity: 'center' }])
 	.png()
 	.toBuffer();
 
-const S = 512;
-const scaled = await sharp(head).resize(S, S).png().toBuffer();
 const circle = Buffer.from(
 	`<svg width="${S}" height="${S}"><circle cx="${S / 2}" cy="${S / 2}" r="${S / 2}" fill="#fff"/></svg>`
 );
