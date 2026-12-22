@@ -1,4 +1,5 @@
-// Regenerates static/og.png and static/apple-touch-icon.png: node scripts/og.mjs
+// Regenerates static/og.png: node scripts/og.mjs
+// The favicon and app icons come from scripts/icons.mjs.
 import sharp from 'sharp';
 import { readFileSync } from 'node:fs';
 
@@ -16,5 +17,4 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
 </svg>`;
 
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile('static/og.png');
-await sharp(readFileSync('static/favicon.svg')).resize(180, 180).png().toFile('static/apple-touch-icon.png');
 console.log('done');

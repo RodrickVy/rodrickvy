@@ -20,7 +20,7 @@ export const work: Role[] = [
 			'A non-profit that refurbishes donated computers and sends them to schools, charities, and families across British Columbia. I worked on the repair floor for a year, and I also ran the organisation through its first cyber security gap analysis.',
 		duties: [
 			'Diagnosed, repaired, tested, and quality-checked laptops, desktops, monitors, and peripherals through a structured refurbishment workflow.',
-			'Set up and imaged machines, then verified each one against the quality standard before it shipped.',
+			'Imaged and deployed Windows machines using Windows Server and the Microsoft Deployment Toolkit, then verified each one against the quality standard before it shipped.',
 			'Supported and trained volunteers on repair procedures, quality standards, and safe equipment handling.'
 		],
 		projects: [
@@ -36,7 +36,7 @@ export const work: Role[] = [
 			'Risk documentation',
 			'Stakeholder interviews',
 			'Hardware diagnostics',
-			'Imaging',
+			'Windows imaging and deployment',
 			'Technical writing'
 		]
 	}

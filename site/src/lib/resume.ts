@@ -29,7 +29,7 @@ export const resume = {
 		},
 		{
 			label: 'Systems & Networking',
-			items: 'Windows, Windows Server fundamentals, Active Directory fundamentals, TCP/IP, DNS, DHCP, VLAN fundamentals, basic PowerShell, Linux basics'
+			items: 'Windows, Windows Server, MDT, Active Directory, TCP/IP, DNS, DHCP, VLAN fundamentals, basic PowerShell, Linux basics'
 		},
 		{
 			label: 'Other',
@@ -45,11 +45,12 @@ export const resume = {
 			dates: 'Jan 2026 - Dec 2026',
 			points: [
 				'Diagnosed, repaired, tested, and quality-checked laptops, desktops, monitors, and peripherals using structured refurbishment workflows.',
+				'Imaged and deployed Windows machines with Windows Server and the Microsoft Deployment Toolkit (MDT), verifying each build against the quality standard.',
 				'Conducted a cyber security gap analysis of the organization against the CCCS Baseline Cyber Security Controls, with each control mapped to NIST CSF 2.0.',
 				'Built the workbook used to run it: 49 controls across 13 families, interview questions by role, required evidence per control, and a dashboard scoring compliance by family.',
 				'Ran walkthrough interviews covering employee onboarding, volunteer access, and device intake, recording findings as observed state rather than assumption.',
 				'Reported 55% of controls met, 33% partial, and 12% not met, with a written gap and residual risk note for every control not fully met.',
-				'Supported and trained volunteers on refurbishment procedures, quality standards, and safe equipment handling, and answered day-to-day technical questions on the floor.'
+				'Supported and trained volunteers on refurbishment procedures, quality standards, and safe equipment handling.'
 			]
 		}
 	],
