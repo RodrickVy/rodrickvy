@@ -9,7 +9,7 @@ export const resume = {
 	},
 	// Printed on a second header line, so each one has to read as a URL on paper.
 	profiles: [
-		{ label: 'rodrickvy.firebaseapp.com', url: 'https://rodrickvy.firebaseapp.com' },
+		{ label: 'rodrickvy.vercel.app', url: 'https://rodrickvy.vercel.app' },
 		{ label: 'linkedin.com/in/rodvy', url: 'https://www.linkedin.com/in/rodvy' },
 		{ label: 'github.com/RodrickVy', url: 'https://github.com/RodrickVy' },
 		{ label: 'medium.com/@rodrielnt', url: 'https://medium.com/@rodrielnt' },
