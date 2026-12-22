@@ -1,46 +1,21 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.buildlog/
-.history
-.svn/
-migrate_working_dir/
-
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
-.idea/
-
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
-
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
-.pub-cache/
-.pub/
+# Build output and local caches
 /build/
+.dart_tool/
+.firebase/
 
-# Web related
+# Editors
+.DS_Store
+.idea/
+*.iml
+*.swp
+*.log
 
-# Symbolication related
-app.*.symbols
+# Scratch folder: research PDFs and the odd image, none of it part of the site.
+/assets/
 
-# Obfuscation related
-app.*.map.json
-
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+# ReuseTech work documents. These hold a named non-profit's control-by-control
+# security assessment, so they must never reach this public repository. Keep
+# them out of git even if someone runs `git add -A`.
+*.xlsx
+Figure1_Overall_Control_Implementation_Status.svg
+Figure2_Implementation_Coverage_by_Control_Family.svg

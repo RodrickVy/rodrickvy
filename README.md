@@ -1,17 +1,54 @@
-# Hi, I'm Rodrick 👋
+# rodrickvy
 
-Software developer transitioning into **cybersecurity**, with a focus on building practical IT, networking, and security skills.
+Source for my personal site: projects, writing, and a résumé that prints to a
+single page.
 
-🔐 **CompTIA Security+ Certified**
+**Live:** [rodrickvy.vercel.app](https://rodrickvy.vercel.app) ·
+mirrored at [rodrick-vy.web.app](https://rodrick-vy.web.app)
 
-### Currently Working On
+## About me
 
-* **Active Directory & Windows Server** — identity, access control, Group Policy, and administration
-* **OPNsense & Networking** — firewall configuration, routing, VLANs, and network segmentation
-* **Security Homelab** — bringing these technologies together to build and secure an enterprise-style network
+CompTIA Security+ holder and Computer Systems Technology student at BCIT, in
+Vancouver, BC. I came to security from software development and I learn by
+building: homelabs, networks, and apps people actually use. Working toward
+security operations and governance, risk, and compliance.
 
-### Background
+`Security+` `NIST CSF 2.0` `Active Directory` `Windows Server` `OPNsense`
+`Proxmox` `VLANs` `Linux` `Git`
 
-I have experience in **software development and computer hardware**, and I'm now applying that foundation toward cybersecurity and IT infrastructure.
+## The site
 
-`Security+` `Windows Server` `Active Directory` `OPNsense` `Networking` `Linux` `Proxmox` `Git`
+SvelteKit, prerendered to static HTML at build time, so every page is served
+as a plain file with no server on the request path.
+
+| | |
+|---|---|
+| Framework | SvelteKit 2 with Svelte 5 |
+| Content | Markdown with frontmatter in `site/src/content/projects` |
+| Images | `@sveltejs/enhanced-img`, AVIF and WebP at several widths |
+| Hosting | Vercel (primary) and Firebase Hosting (mirror) |
+
+The adapter is chosen by host: Vercel sets `VERCEL=1` for its own build and
+gets `adapter-vercel`; everywhere else writes plain files to `build/` for
+`firebase deploy`.
+
+## Working on it
+
+```sh
+cd site
+npm install
+npm run dev          # local development
+npm run check        # type and accessibility check
+npm run build        # production build
+npm run deploy       # ship to both hosts
+```
+
+Two generated things, both reproducible:
+
+- `npm run resume:pdf` renders `/resume` through headless Chrome into
+  `static/Rodrick-Vyizigiro-Resume.pdf`. It has to stay one page.
+- `node scripts/icons.mjs` rebuilds the favicon and app icons from
+  `scripts/icon-source.png`.
+
+Adding a project is one Markdown file in `site/src/content/projects`, with its
+images in `site/src/lib/assets/projects`.

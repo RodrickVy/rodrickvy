@@ -4,7 +4,7 @@
 // icon reads cleanly at 16px.
 import sharp from 'sharp';
 
-const SRC = '../assets/images/icon_animated.png';
+const SRC = 'scripts/icon-source.png';
 const PAPER = { r: 0xf4, g: 0xf1, b: 0xe9, alpha: 1 };
 
 const img = sharp(SRC).ensureAlpha();
